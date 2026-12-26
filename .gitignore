@@ -1,2 +1,6 @@
 # lintro run artifacts
 .lintro/
+
+# local test environment
+.venv/
+__pycache__/

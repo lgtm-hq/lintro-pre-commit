@@ -10,3 +10,8 @@
 name = "lintro-pre-commit"
 version = "0.0.0"
 dependencies = ["lintro==0.194.0"]
+
+# Test-only tools. pip does not install dependency groups, so hook users never
+# get them.
+[dependency-groups]
+dev = ["assertpy>=1.1", "pytest>=8", "pyyaml>=6"]

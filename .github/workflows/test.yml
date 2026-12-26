@@ -1,0 +1,31 @@
+---
+name: CI - Tests
+# No path filtering: the all-checks gate waits for every check on the head.
+
+'on':
+  pull_request:
+  push:
+    branches: [main]
+  merge_group:
+
+permissions: {}
+
+concurrency:
+  group: tests-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    # yamllint disable-line rule:line-length
+    uses: lgtm-hq/lgtm-ci/.github/workflows/reusable-test-python.yml@0264c52ec2482138b16cc3238d5f42d280cb3b65 # v0.130.1
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: write
+    with:
+      egress-policy: block
+      tooling-ref: '0264c52ec2482138b16cc3238d5f42d280cb3b65' # v0.130.1
+      job-name: 'Python Tests'
+      # uv.lock requires Python 3.15 or newer.
+      python-version: '3.15'
+      test-path: tests

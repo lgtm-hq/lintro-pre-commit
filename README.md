@@ -44,6 +44,21 @@ Both hooks pass the staged filenames to lintro, so only the files you are commit
 inspected. lintro applies each underlying tool only to the file types it supports, so a
 mixed set of staged files is fine.
 
+## Custom `args`
+
+Both hooks default to `args: ["--"]`, which makes lintro read every staged file name as
+a file, even one named like an option (for example `--tools=hadolint`).
+
+**If you set your own `args`, end them with `"--"`.** Your list replaces the default:
+
+```yaml
+hooks:
+  - id: lintro-check
+    args: ['--tools', 'ruff', '--']
+```
+
+Tags up to `v0.194.0` have no default. On those, set `args: ["--"]` yourself.
+
 ## Hermetic vs. full-toolchain
 
 These hooks use `language: python`: pre-commit builds an **isolated virtual

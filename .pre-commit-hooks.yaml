@@ -20,6 +20,7 @@
   name: lintro check
   description: Run lintro quality checks on the staged files.
   entry: lintro check
+  args: ['--']
   language: python
   types: [file]
   require_serial: true
@@ -27,6 +28,7 @@
   name: lintro format
   description: Run lintro auto-formatting on the staged files.
   entry: lintro format
+  args: ['--']
   language: python
   types: [file]
   require_serial: true

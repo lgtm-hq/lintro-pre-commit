@@ -22,7 +22,9 @@ repos:
     rev: v0.69.0 # pin to a released tag
     hooks:
       - id: lintro-check
+        args: ['--'] # tags up to v0.194.0 have no default
       # - id: lintro-format  # opt in for auto-formatting
+      #   args: ['--']
 ```
 
 Then install and run:

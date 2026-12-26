@@ -4,6 +4,8 @@ name: CI - Tests
 
 'on':
   pull_request:
+    # ready_for_review: the reusable skips drafts, so run again once ready.
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main]
   merge_group:
@@ -11,8 +13,10 @@ name: CI - Tests
 permissions: {}
 
 concurrency:
-  group: tests-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  # Only superseded PR runs are cancelled. Other runs each get their own group,
+  # so back-to-back pushes to main all finish.
+  group: tests-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   test:
@@ -21,11 +25,13 @@ jobs:
     permissions:
       actions: read
       contents: read
+      # GitHub checks nested job permissions at startup, even though the
+      # summary job is turned off below.
       pull-requests: write
     with:
       egress-policy: block
-      tooling-ref: '0264c52ec2482138b16cc3238d5f42d280cb3b65' # v0.130.1
       job-name: 'Python Tests'
       # uv.lock requires Python 3.15 or newer.
       python-version: '3.15'
       test-path: tests
+      publish-test-summary: false

@@ -54,7 +54,7 @@ a file, even one named like an option (for example `--tools=hadolint`).
 ```yaml
 hooks:
   - id: lintro-check
-    args: ['--tools', 'ruff', '--']
+    args: ['--output-format', 'plain', '--']
 ```
 
 Tags up to `v0.194.0` have no default. On those, set `args: ["--"]` yourself.

@@ -9,7 +9,7 @@
 [project]
 name = "lintro-pre-commit"
 version = "0.0.0"
-dependencies = ["lintro==0.195.2"]
+dependencies = ["lintro==0.195.3"]
 
 # Test-only tools. pip does not install dependency groups, so hook users never
 # get them.

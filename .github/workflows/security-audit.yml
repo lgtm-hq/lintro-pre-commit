@@ -1,0 +1,39 @@
+---
+name: Security - Audit
+
+'on':
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+  merge_group:
+  schedule:
+    - cron: '17 6 * * 1'
+
+permissions: {}
+
+concurrency:
+  group: security-audit-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  audit:
+    # yamllint disable-line rule:line-length
+    uses: lgtm-hq/lgtm-ci/.github/workflows/reusable-security-audit.yml@b01d84807b4e2fd5ee3bf4306c06ae5e97c79caa # v0.138.1
+    permissions:
+      contents: read
+      packages: read
+    with:
+      egress-policy: block
+
+  publish-security-audit-comment:
+    needs: audit
+    if: >-
+      !cancelled()
+      && github.event_name == 'pull_request'
+      && github.event.pull_request.head.repo.full_name == github.repository
+    # yamllint disable-line rule:line-length
+    uses: lgtm-hq/lgtm-ci/.github/workflows/reusable-publish-security-audit-comment.yml@b01d84807b4e2fd5ee3bf4306c06ae5e97c79caa # v0.138.1
+    permissions:
+      contents: read
+      pull-requests: write

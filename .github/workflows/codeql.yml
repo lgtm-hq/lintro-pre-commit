@@ -1,0 +1,29 @@
+---
+name: Security - CodeQL
+
+'on':
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+  merge_group:
+  schedule:
+    - cron: '37 5 * * 2'
+
+permissions: {}
+
+concurrency:
+  group: codeql-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  codeql:
+    # yamllint disable-line rule:line-length
+    uses: lgtm-hq/lgtm-ci/.github/workflows/reusable-codeql.yml@b01d84807b4e2fd5ee3bf4306c06ae5e97c79caa # v0.138.1
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+    with:
+      languages: python
+      egress-policy: block
